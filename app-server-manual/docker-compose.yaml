@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+
+  app1:
+    build: .
+    container_name: app-server1
+    environment:
+      SERVER_NAME: app-server1
+      SERVER_PORT: 3000
+      DB_HOST: host.docker.internal
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASS: Secret@321
+      DB_NAME: app-db
+      DB_MAX_CONNECTIONS: 10
+
+  app2:
+    build: .
+    container_name: app-server2
+    environment:
+      SERVER_NAME: app-server2
+      SERVER_PORT: 3000
+      DB_HOST: host.docker.internal
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASS: Secret@321
+      DB_NAME: app-db
+      DB_MAX_CONNECTIONS: 10
+  app3:
+    build: .
+    container_name: app-server3
+    environment:
+      SERVER_NAME: app-server3
+      SERVER_PORT: 3000
+      DB_HOST: host.docker.internal
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASS: Secret@321
+      DB_NAME: app-db
+      DB_MAX_CONNECTIONS: 10
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-lb
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app1
+      - app2
+      - app3
